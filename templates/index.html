@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сокращатель ссылок</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 640px;
+            padding: 20px;
+        }
+
+        .card {
+            background: #111111;
+            border: 1px solid #222;
+            border-radius: 24px;
+            padding: 48px 40px;
+            box-shadow: 0 0 60px rgba(99, 102, 241, 0.05), 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: white;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        h1 {
+            color: #f1f1f1;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 36px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 18px 20px;
+            background: #0d0d0d;
+            border: 1px solid #2a2a2a;
+            border-radius: 16px;
+            color: #e0e0e0;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input::placeholder {
+            color: #444;
+        }
+
+        .input-group input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1), 0 0 20px rgba(99, 102, 241, 0.1);
+        }
+
+        .glow-border {
+            position: absolute;
+            inset: -1px;
+            border-radius: 17px;
+            padding: 1px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #6366f1);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .input-group input:focus ~ .glow-border {
+            opacity: 1;
+        }
+
+        button {
+            width: 100%;
+            padding: 18px 32px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 0.3px;
+            position: relative;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 40px rgba(99, 102, 241, 0.4), 0 0 80px rgba(99, 102, 241, 0.15);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        .result {
+            margin-top: 24px;
+            padding: 18px 20px;
+            background: #0d0d0d;
+            border: 1px solid #1a3a1a;
+            border-radius: 14px;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .result .short-link {
+            color: #4ade80;
+            font-size: 15px;
+            word-break: break-all;
+            text-decoration: none;
+        }
+
+        .result .short-link:hover {
+            text-decoration: underline;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                </svg>
+            </div>
+            <h1>Сократить ссылку</h1>
+            <p class="subtitle">Вставьте длинный URL и получите короткую ссылку</p>
+            <form method="POST" action="/">
+                <div class="input-group">
+                    <input 
+                        type="url" 
+                        name="url" 
+                        placeholder="https://example.com/very-long-url..." 
+                        required
+                        autocomplete="off"
+                    >
+                    <div class="glow-border"></div>
+                </div>
+                <button type="submit">Сократить</button>
+            </form>
+            <div class="result" id="result">
+                <p style="color: #666; font-size: 13px; margin-bottom: 6px;">Ваша короткая ссылка:</p>
+                <a href="#" class="short-link" id="shortLink" target="_blank"></a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.querySelector('form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const url = formData.get('url');
+        
+        try {
+            const response = await fetch('/', {
+                method: 'POST',
+                body: url
+            });
+            
+            if (!response.ok) {
+                throw new Error('Ошибка сервера');
+            }
+            
+            const shortUrl = await response.text();
+            
+            document.getElementById('shortLink').href = shortUrl;
+            document.getElementById('shortLink').textContent = shortUrl;
+            document.getElementById('result').classList.add('show');
+            
+            e.target.reset();
+        } catch (error) {
+            alert('Ошибка: ' + error.message);
+        }
+    });
+    </script>
+</body>
+</html>
